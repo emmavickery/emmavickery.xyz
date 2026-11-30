@@ -27,6 +27,24 @@
     }
   };
 
+  const birthday = { year: 1999, month: 9, day: 4 };
+
+  const updateAge = () => {
+    const ageElement = select('#age');
+    if (!ageElement) return;
+
+    const today = new Date();
+    const birthdayHasPassed = today.getMonth() + 1 > birthday.month ||
+      (today.getMonth() + 1 === birthday.month && today.getDate() >= birthday.day);
+    const age = today.getFullYear() - birthday.year - (birthdayHasPassed ? 0 : 1);
+    ageElement.textContent = String(age);
+  };
+
+  updateAge();
+  // Refresh when returning to a tab that was left open across a birthday.
+  document.addEventListener('visibilitychange', updateAge);
+  setInterval(updateAge, 60 * 1000);
+
   const header = select('#header');
   const navbar = select('#navbar');
   const navbarToggle = select('.mobile-nav-toggle');
